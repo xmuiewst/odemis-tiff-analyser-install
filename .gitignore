@@ -7,7 +7,9 @@ dist/
 *.spec
 *.tif
 *.tiff
+*.png
 !docs/*.png
+!assets/*.png
 *.pdf
 .DS_Store
 Thumbs.db

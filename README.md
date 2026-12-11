@@ -1,3 +1,7 @@
+<p align="center">
+  <img src="assets/icon-256.png" width="110" alt="ODEMIS TIFF Analyser">
+</p>
+
 # ODEMIS TIFF Analyser
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)

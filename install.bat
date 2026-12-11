@@ -66,7 +66,7 @@ echo        依赖安装完成
 echo.
 
 echo  [4/4] 创建快捷方式
-powershell -NoProfile -ExecutionPolicy Bypass -Command "$w=New-Object -ComObject WScript.Shell; $l=$w.CreateShortcut([Environment]::GetFolderPath('Desktop')+'\ODEMIS TIFF Analyser.lnk'); $l.TargetPath='%CD%\run.bat'; $l.WorkingDirectory='%CD%'; $l.Description='ODEMIS CL spectral TIFF analyser'; $l.Save()" >nul 2>&1
+powershell -NoProfile -ExecutionPolicy Bypass -Command "$w=New-Object -ComObject WScript.Shell; $l=$w.CreateShortcut([Environment]::GetFolderPath('Desktop')+'\ODEMIS TIFF Analyser.lnk'); $l.TargetPath='%CD%\run.bat'; $l.WorkingDirectory='%CD%'; $l.Description='ODEMIS CL spectral TIFF analyser'; $l.IconLocation='%CD%\assets\app.ico'; $l.Save()" >nul 2>&1
 if errorlevel 1 (
     echo        快捷方式创建失败（不影响使用，可双击 run.bat 启动）
 ) else (
