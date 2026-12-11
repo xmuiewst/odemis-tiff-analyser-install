@@ -13,6 +13,10 @@
 
 本仓库是**安装版**：下载后双击 `install.bat` 即可完成安装，无需手动配置 Python 环境。
 
+> 需要阅读源码、二次开发或嵌入其他流程？请看源码仓库 [odemis-tiff-analyser-python](https://github.com/xmuiewst/odemis-tiff-analyser-python)。
+>
+> 目标机器不能安装 Python？下载 Releases 里的 **便携版 zip**，解压后直接双击 `ODEMIS-Analyser.exe`。
+
 ![界面预览](docs/screenshot.png)
 
 *主图显示峰值波长（可见光真彩映射），右上为双峰拟合结果，左下为高斯半高宽分布，右下为 ROI 平均光谱*
@@ -93,6 +97,17 @@ ODEMIS 把一次 CL 采集写成多页 OME-TIFF：一张合成预览图、一张
 - 线扫在任一图上点两个点即可，扫描路径会同时画在两张图上
 - 每张映射图右侧带色标，标注当前映射的最小值与最大值
 
+
+### 便携版（免 Python）
+
+如果目标机器不能安装 Python，到 [Releases](https://github.com/xmuiewst/odemis-tiff-analyser-install/releases) 下载 `ODEMIS-Analyser-portable.zip`，解压后双击 `ODEMIS-Analyser.exe` 即可运行。
+
+- 无需 Python，无需安装，解压即用
+- 体积约 370 MB（压缩包约 150 MB）
+- 首次启动约 2–4 秒
+- 适合临时演示、拷给不装软件的同事，或实验室公共机器
+
+便携版与安装版功能完全一致，只是省去了环境配置这一步。
 ### 参数速查
 
 | 参数 | 位置 | 范围 | 默认 |
@@ -203,6 +218,10 @@ A desktop tool for reading, exploring, analysing and writing back **ODEMIS / Del
 
 This repository is the **installable distribution**: download it and double-click `install.bat`. No manual Python setup required.
 
+> Reading the source, extending it or embedding it in a pipeline? Use the source repository [odemis-tiff-analyser-python](https://github.com/xmuiewst/odemis-tiff-analyser-python).
+>
+> Cannot install Python on the target machine? Download the **portable zip** from Releases and double-click `ODEMIS-Analyser.exe`.
+
 ### What it does
 
 ODEMIS writes one CL acquisition as a multi-page OME-TIFF: a composited preview, a SEM survey image, a concurrent image, then one page per wavelength bin. **The wavelength axis is not in the ordinary TIFF tags** — it lives in the OME-XML of page 0, as one `EmissionWavelength` per `Channel`.
@@ -272,6 +291,17 @@ The window is four panels: main map, point spectrum, ROI map, ROI spectrum. Each
 - Line scan accepts two points on either map and draws the path on both.
 - Every scalar map carries a colour bar with its own minimum and maximum.
 
+
+### Portable build (no Python)
+
+If the target machine cannot install Python, grab `ODEMIS-Analyser-portable.zip` from [Releases](https://github.com/xmuiewst/odemis-tiff-analyser-install/releases) and double-click `ODEMIS-Analyser.exe`.
+
+- No Python, no installation, extract and run
+- About 370 MB unpacked, roughly 150 MB zipped
+- Cold start takes 2-4 seconds
+- Suited to a demo, a shared lab machine, or a colleague who would rather not install anything
+
+Feature for feature identical to the installer version.
 ### Parameter reference
 
 | Parameter | Location | Range | Default |
