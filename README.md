@@ -151,6 +151,15 @@ ODEMIS 把一次 CL 采集写成多页 OME-TIFF：一张合成预览图、一张
 **启动后界面空白或字体异常**
 系统缺少中文字体。安装微软雅黑或任意中文字体后重启程序。
 
+**导入文件报 `could not import name 'lzw_decode'`**
+依赖装到了有问题的 imagecodecs 版本。在安装目录执行：
+
+```bash
+.venv\Scripts\python.exe -m pip install "imagecodecs<=2026.3.6"
+```
+
+或删除 `.venv` 后重新运行 `install.bat`。
+
 **导入文件报 `requires the 'imagecodecs' package`**
 依赖未装全。删除 `.venv` 重新安装。
 
