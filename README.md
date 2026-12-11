@@ -98,16 +98,57 @@ ODEMIS 把一次 CL 采集写成多页 OME-TIFF：一张合成预览图、一张
 - 每张映射图右侧带色标，标注当前映射的最小值与最大值
 
 
+
 ### 便携版（免 Python）
 
 如果目标机器不能安装 Python，到 [Releases](https://github.com/xmuiewst/odemis-tiff-analyser-install/releases) 下载 `ODEMIS-Analyser-portable.zip`，解压后双击 `ODEMIS-Analyser.exe` 即可运行。
 
-- 无需 Python，无需安装，解压即用
-- 体积约 370 MB（压缩包约 150 MB）
-- 首次启动约 2–4 秒
-- 适合临时演示、拷给不装软件的同事，或实验室公共机器
+**目标机器不需要安装 Python**，也不需要 Visual C++ 运行库、Qt 或任何科学计算包——这些都已经打包在 `_internal` 目录里。
 
-便携版与安装版功能完全一致，只是省去了环境配置这一步。
+| 项目 | 说明 |
+| --- | --- |
+| 解压后体积 | 约 255 MB（约 2200 个文件）|
+| 压缩包 | 约 103 MB |
+| 首次启动 | 2–4 秒 |
+| 需要安装 | 无 |
+
+**系统要求**（这是硬性下限）：
+
+- Windows 10 1809 或更高 / Windows 11，64 位
+- CPU 支持 SSE4.2（2010 年后的处理器基本都满足）
+- 不需要管理员权限，解压到任意可写目录即可
+
+> Qt 6 需要 Windows 10 1809+，Windows 7/8 无法运行，这一点无法绕过。
+
+#### 打不开时先自检
+
+便携版内置了依赖自检。在解压目录打开命令行执行：
+
+```bash
+ODEMIS-Analyser.exe --selftest
+```
+
+会弹出检查结果，同时写入 `selftest-report.txt`。逐项确认 numpy、scipy、tifffile、imagecodecs、LZW 读写、matplotlib、Pillow 是否正常：
+
+```
+OK    numpy   numpy 2.4.6
+OK    scipy   scipy ok
+OK    tifffile   tifffile 2026.3.3
+OK    imagecodecs   imagecodecs 2026.3.6
+OK    LZW write and read   LZW write and read ok
+OK    matplotlib   matplotlib 3.11.2
+OK    Pillow   Pillow ok
+
+passed 8/8
+```
+
+也可以指定一个文件一并测试读取：
+
+```bash
+ODEMIS-Analyser.exe --selftest D:\data\scan.ome.tiff
+```
+
+如果全部 OK 但界面仍打不开，通常是显卡驱动问题，可尝试设置环境变量 `QT_OPENGL=software` 后重新启动。
 ### 参数速查
 
 | 参数 | 位置 | 范围 | 默认 |
@@ -301,16 +342,45 @@ The window is four panels: main map, point spectrum, ROI map, ROI spectrum. Each
 - Every scalar map carries a colour bar with its own minimum and maximum.
 
 
+
 ### Portable build (no Python)
 
 If the target machine cannot install Python, grab `ODEMIS-Analyser-portable.zip` from [Releases](https://github.com/xmuiewst/odemis-tiff-analyser-install/releases) and double-click `ODEMIS-Analyser.exe`.
 
-- No Python, no installation, extract and run
-- About 370 MB unpacked, roughly 150 MB zipped
-- Cold start takes 2-4 seconds
-- Suited to a demo, a shared lab machine, or a colleague who would rather not install anything
+**The target machine needs no Python**, no Visual C++ runtime, no Qt and no scientific stack — everything ships inside `_internal`.
 
-Feature for feature identical to the installer version.
+| Item | Value |
+| --- | --- |
+| Unpacked | about 255 MB, roughly 2200 files |
+| Archive | about 103 MB |
+| Cold start | 2-4 seconds |
+| Installation | none |
+
+**System requirements** (hard floor):
+
+- Windows 10 1809 or newer / Windows 11, 64-bit
+- CPU with SSE4.2 (every processor from roughly 2010 onward)
+- No administrator rights; extract to any writable folder
+
+> Qt 6 requires Windows 10 1809 or newer. Windows 7 and 8 cannot run it, and that cannot be worked around.
+
+#### Self-test when it will not open
+
+The portable build carries a dependency check. From a command prompt in the extracted folder:
+
+```bash
+ODEMIS-Analyser.exe --selftest
+```
+
+It shows the result in a dialog and writes `selftest-report.txt`. Each line confirms one component: numpy, scipy, tifffile, imagecodecs, an LZW write/read round-trip, matplotlib and Pillow.
+
+Add a path to also test reading a real file:
+
+```bash
+ODEMIS-Analyser.exe --selftest D:\data\scan.ome.tiff
+```
+
+If everything passes but the window stays hidden, it is usually a graphics driver issue; try setting `QT_OPENGL=software` before launching.
 ### Parameter reference
 
 | Parameter | Location | Range | Default |
